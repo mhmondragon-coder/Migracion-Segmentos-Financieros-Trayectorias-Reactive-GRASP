@@ -1,0 +1,41 @@
+# Configuración del protocolo (valores de la tesis). Los marcados con (E1)/(E2)
+# son iniciales: se confirman tras la auditoría o en validación, nunca en prueba.
+seed: 42
+data:
+  raw_csv: data/train_ver2.csv      # Kaggle: Santander Product Recommendation
+  sample_clients: 100000            # 0 = todos; muestra de CLIENTES, no de filas
+periods:
+  reference: ["2015-01", "2015-04"] # ajuste y congelamiento del GMM
+  train: ["2015-05", "2015-06"]     # (E1) orígenes; separación de 3 meses entre bloques
+  val: ["2015-09", "2015-10"]       # (E1)
+  test: ["2016-01", "2016-02"]      # (E1) se usa una sola vez
+horizons: [1, 2, 3]
+window_L: 3
+migration_rule: simple              # simple | persistent
+gmm:
+  k_range: [3, 8]
+  k_fixed: 0                        # 0 = elegir por BIC
+  pca_variance: 0.90
+  stability_seeds: 10
+  max_fit_rows: 200000
+search:
+  budget: 60                        # (E2) evaluaciones del clasificador por selector
+  seeds: 30                         # R semillas para M4, M5 y M6
+  lambda: 0.02                      # (E2) peso de |S|/p en la función de mérito
+  alphas: [0.1, 0.3, 0.5, 0.7, 0.9]
+  alpha_fixed: 0.3
+  update_every: 5                   # iteraciones entre actualizaciones de probabilidades
+  delta_reactive: 8
+  max_search_rows: 60000
+xgb_grid:                           # mismo espacio para A0, A1 y A2
+  - {n_estimators: 200, max_depth: 4, learning_rate: 0.05}
+  - {n_estimators: 200, max_depth: 6, learning_rate: 0.05}
+  - {n_estimators: 400, max_depth: 4, learning_rate: 0.03}
+lmm:
+  n_classes: 8
+  max_iter: 60
+  max_clients: 30000
+evaluation:
+  k_alerts: 0.05
+  bootstrap: 1000
+  delta: 0.01                       # tolerancia de no inferioridad (HE2)

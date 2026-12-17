@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Si usa este código, cítelo así."
+type: software
+title: "Predicción temprana de migraciones entre segmentos de clientes financieros mediante trayectorias de pertenencia y Reactive GRASP"
+authors:
+  - family-names: "Herencia Mondragón"
+    given-names: "Manuel"
+    affiliation: "Universidad Nacional Mayor de San Marcos"
+year: 2026
+license: MIT
